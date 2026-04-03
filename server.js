@@ -25,7 +25,7 @@ app.use("/proxy", async (req, res) => {
       url,
       headers: {
         apikey: SUPABASE_KEY,
-        Authorization: `Bearer ${SUPABASE_KEY}`,
+        Authorization: req.headers.authorization || `Bearer ${SUPABASE_KEY}`,
         "Content-Type": "application/json",
       },
       data: req.body,
